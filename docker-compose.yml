@@ -1,0 +1,28 @@
+services:
+  hermes-ui:
+    build: .
+    container_name: hermes-ui
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      VERSIONS_MANIFEST_PATH: /data/previews/manifest.json
+    volumes:
+      - hermes-previews:/data/previews:ro
+    networks:
+      - proxy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 256M
+    mem_limit: 256m
+    cpus: 0.25
+
+volumes:
+  hermes-previews:
+    name: hermes-previews
+
+networks:
+  proxy:
+    external: true

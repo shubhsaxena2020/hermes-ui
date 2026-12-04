@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hermes Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="status-bar" aria-live="polite">
+        <div>
+          <p class="eyebrow">Hermes autonomous loop</p>
+          <h1>Live coordinator console</h1>
+        </div>
+        <div class="status-cells">
+          <div class="status-cell">
+            <span>iteration</span>
+            <strong id="iteration">--</strong>
+          </div>
+          <div class="status-cell stage-cell">
+            <span>stage</span>
+            <strong id="stage">BOOTSTRAP</strong>
+          </div>
+          <div class="status-cell">
+            <span>stream</span>
+            <strong id="streamState">connecting</strong>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Console views">
+        <button class="tab is-active" type="button" data-panel="feedPanel">Live feed</button>
+        <button class="tab" type="button" data-panel="versionsPanel">Versions</button>
+      </nav>
+
+      <section id="feedPanel" class="panel is-active" aria-label="Live event feed">
+        <div class="feed-wrap">
+          <div id="feed" class="feed" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <button id="newEvents" class="new-events" type="button" hidden>new events</button>
+        </div>
+      </section>
+
+      <section id="versionsPanel" class="panel" aria-label="Shipped versions">
+        <div class="versions-header">
+          <h2>Versions</h2>
+          <button id="refreshVersions" type="button">refresh</button>
+        </div>
+        <div id="versions" class="versions"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

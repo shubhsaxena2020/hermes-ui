@@ -1,0 +1,5 @@
+hermes.shubhbuilds.com {
+	# No auth, per explicit user instruction (2026-08-08). Anyone with this URL
+	# can see live coordinator activity and shipped versions.
+	reverse_proxy hermes-ui:8080
+}
